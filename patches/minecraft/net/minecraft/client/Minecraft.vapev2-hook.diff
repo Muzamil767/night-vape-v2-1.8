@@ -1,0 +1,14 @@
+# NightVapeV2 patch for Minecraft.edit.java
+# Insert after VoiceClientController.tickVoiceClient(); in the runTick method
+# RSHIFT key code in Eaglercraft 1.8 = 61
+
+> INSERT  1 : 5  @  1
+
++		// NightVapeV2: Open click GUI with RSHIFT (key code 61)
++		if (this.currentScreen == null && Keyboard.isKeyDown(61)) {
++			this.displayGuiScreen(new net.minecraft.client.nightvapev2.GuiNightVapeV2());
++			return;
++		}
++		if (Keyboard.next()) {
++			net.minecraft.client.nightvapev2.ModuleManager.getInstance().onKeyPressed(Keyboard.getEventKey());
++		}
